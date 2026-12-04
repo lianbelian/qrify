@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6f0">
+  <title>QRIFY — Studio QR &amp; Pemendek Tautan</title>
+  <meta name="description"
+    content="Buat QR code yang bisa dikustomisasi untuk URL, teks, WhatsApp, Wi-Fi, email, telepon, SMS, vCard, lokasi, dan acara. Unduh PNG, SVG, atau JPG. Gratis, tanpa akun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="qrify-v2.css">
+  <link rel="stylesheet" href="reduced-motion.css">
+  <script src="vendor/qr-code-styling.js"
+    onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js';document.head.appendChild(s)"></script>
+  <script src="presets.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="export.js" defer></script>
+  <script src="qrify-v2.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#studio">Lewati ke studio QR</a>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="QRIFY, kembali ke beranda">
+      <span class="brand-mark">Q<span class="brand-dot"></span></span>
+      <span class="brand-word">QRIFY<sup>®</sup></span>
+    </a>
+    <nav id="main-nav" aria-label="Navigasi utama">
+      <a href="#home">Beranda</a>
+      <a href="#gallery">Gaya</a>
+      <a href="#studio">Studio</a>
+      <a href="#shorten">Pendekkan</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="top-cta" href="#studio">Buat QR <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="main-nav"
+        aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Gratis · Tanpa akun · Langsung di browser</p>
+        <h1 class="hero-title">Bikin Setiap Titik QR-mu Punya Daya Tarik <em>Maksimal.</em></h1>
+        <p class="hero-desc">Sepuluh jenis isi, dua belas gaya siap pakai, dan kontrol penuh atas setiap titik. Buat,
+          atur, unduh — tanpa ribet.</p>
+        <div class="hero-actions">
+          <a class="pill-button" href="#studio">Buka studio <span class="arrow" aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#gallery">Lihat 12 gaya <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-stats" aria-label="Ringkasan fitur">
+          <li><b>10</b><span>jenis isi</span></li>
+          <li><b>12</b><span>gaya QR</span></li>
+          <li><b>3</b><span>format unduh</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <div class="hero-qr-card hero-card-main" data-hero-preset="pop">
+          <div class="hero-qr" data-hero-qr></div>
+          <span class="hero-card-label">POP SIGNAL</span>
+        </div>
+        <div class="hero-qr-card hero-card-small card-a" data-hero-preset="dream">
+          <div class="hero-qr" data-hero-qr></div>
+        </div>
+        <div class="hero-qr-card hero-card-small card-b" data-hero-preset="coral">
+          <div class="hero-qr" data-hero-qr></div>
+        </div>
+        <span class="hero-sticker">SCAN<br>ME</span>
+        <svg class="hero-star" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M26 2l5.6 16.4L48 24l-16.4 5.6L26 46l-5.6-16.4L4 24l16.4-5.6L26 2Z" fill="#15151F" stroke="#15151F"
+            stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>URL</span><i></i><span>TEKS</span><i></i><span>WHATSAPP</span><i></i><span>WI-FI</span><i></i><span>EMAIL</span><i></i><span>VCARD</span><i></i><span>LOKASI</span><i></i><span>ACARA</span><i></i><span>PHONE</span><i></i><span>SMS</span><i></i>
+        <span>URL</span><i></i><span>TEKS</span><i></i><span>WHATSAPP</span><i></i><span>WI-FI</span><i></i><span>EMAIL</span><i></i><span>VCARD</span><i></i><span>LOKASI</span><i></i><span>ACARA</span><i></i><span>PHONE</span><i></i><span>SMS</span><i></i>
+      </div>
+    </div>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Galeri gaya / 01</p>
+          <h2>Pilih mood.<br><em>Bikin sendiri.</em></h2>
+        </div>
+        <div class="section-side">
+          <p>Klik satu kartu untuk langsung memakainya di studio. Semua contoh di bawah adalah QR asli, bukan hiasan.
+          </p>
+          <button class="tool-btn" type="button" id="shuffle-style">Acak gaya <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="gallery-note">Butuh yang lain? Semua warna, titik, sudut, dan bingkai bisa diubah di <a
+          href="#studio">studio</a>.</p>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Studio QR / 02</p>
+          <h2>Bangun sinyalmu <em>di sini.</em></h2>
+        </div>
+        <div class="section-side">
+          <p>Pratinjau berubah saat kamu mengetik. Tidak ada data yang dikirim ke server.</p>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <div class="editor-panel">
+          <div class="panel-head">
+            <span class="panel-step">01</span>
+            <div><b>Isi QR</b><small>Pilih jenis, lalu isi datanya.</small></div>
+          </div>
+
+          <div class="kind-tabs" id="kind-tabs" role="group" aria-label="Jenis isi QR"></div>
+          <div id="content-fields"></div>
+
+          <div class="tab-tools">
+            <button class="tool-btn" type="button" id="clear-content">Kosongkan</button>
+            <button class="tool-btn" type="button" id="copy-content">Salin isi</button>
+            <button class="tool-btn" type="button" id="reset-style">Reset gaya</button>
+            <button class="tool-btn" type="button" id="random-style">Acak gaya</button>
+          </div>
+
+          <div class="panel-head panel-head-spaced">
+            <span class="panel-step">02</span>
+            <div><b>Tampilan</b><small>Atur warna, bentuk, dan bingkai.</small></div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field-block">
+              <label for="qr-size">Ukuran</label>
+              <select id="qr-size">
+                <option value="256">256 × 256</option>
+                <option value="384" selected>384 × 384</option>
+                <option value="512">512 × 512</option>
+                <option value="768">768 × 768</option>
+                <option value="1024">1024 × 1024</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="frame-style">Bingkai</label>
+              <select id="frame-style">
+                <option value="none">Tanpa bingkai</option>
+                <option value="scan" selected>Pil SCAN ME</option>
+                <option value="label">Label</option>
+                <option value="bubble">Pil melayang</option>
+                <option value="ticket">Tiket</option>
+                <option value="polaroid">Polaroid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field-block">
+              <label for="dot-style">Gaya titik</label>
+              <select id="dot-style">
+                <option value="rounded">Membundar</option>
+                <option value="dots">Titik</option>
+                <option value="classy">Klasik</option>
+                <option value="classy-rounded">Klasik bundar</option>
+                <option value="square">Kotak</option>
+                <option value="extra-rounded">Sangat bundar</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="eye-style">Gaya sudut</label>
+              <select id="eye-style">
+                <option value="extra-rounded">Kotak lembut</option>
+                <option value="square">Tajam</option>
+                <option value="dot">Bundar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field-block">
+              <label for="corner-dot-style">Titik sudut</label>
+              <select id="corner-dot-style">
+                <option value="dot">Bundar</option>
+                <option value="square">Kotak</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="error-level">Koreksi error</label>
+              <select id="error-level">
+                <option value="L">L — 7%</option>
+                <option value="M">M — 15%</option>
+                <option value="Q">Q — 25%</option>
+                <option value="H" selected>H — 30%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="color-grid">
+            <div class="field-block">
+              <label for="fg-color">Warna QR</label>
+              <div class="color-control">
+                <input type="color" id="fg-color" value="#15151F">
+                <span id="fg-hex">#15151F</span>
+                <label class="grad-toggle" title="Aktifkan gradien warna titik QR">
+                  <input type="checkbox" id="fg-grad" aria-label="Gradien warna titik QR"><span>gradien</span>
+                </label>
+                <input type="color" id="fg-color-2" value="#FF7A59" class="grad-color hidden"
+                  aria-label="Warna gradien kedua">
+              </div>
+            </div>
+            <div class="field-block">
+              <label for="bg-color">Warna latar</label>
+              <div class="color-control">
+                <input type="color" id="bg-color" value="#FFFFFF">
+                <span id="bg-hex">#FFFFFF</span>
+                <label class="grad-toggle" title="Aktifkan gradien latar QR">
+                  <input type="checkbox" id="bg-grad" aria-label="Gradien latar QR"><span>gradien</span>
+                </label>
+                <input type="color" id="bg-color-2" value="#CCB8FF" class="grad-color hidden"
+                  aria-label="Warna gradien latar kedua">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field-block">
+              <label for="bg-round">Bentuk latar</label>
+              <select id="bg-round">
+                <option value="0">Persegi</option>
+                <option value="0.42">Melingkar</option>
+              </select>
+            </div>
+            <div class="field-block">
+              <label for="logo-file">Logo <span class="optional">opsional</span></label>
+              <input type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+              <div class="logo-meta-row">
+                <small class="field-note" id="logo-status">PNG, JPG, WEBP, atau SVG. Maks 2 MB.</small>
+                <button type="button" class="logo-clear-btn" id="logo-clear" hidden>Hapus logo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field-block range-block">
+              <label for="qr-margin">Ruang tepi <output id="margin-out" for="qr-margin">24</output></label>
+              <input type="range" id="qr-margin" min="0" max="40" value="24">
+            </div>
+            <div class="field-block range-block">
+              <label for="logo-size">Ukuran logo <output id="logo-out" for="logo-size">25%</output></label>
+              <input type="range" id="logo-size" min="10" max="35" value="25">
+            </div>
+          </div>
+
+          <label class="toggle-line" for="quiet-zone">
+            <span><b>Ruang tepi otomatis</b><small>Tambahkan jarak aman agar lebih mudah dipindai.</small></span>
+            <span class="switch"><input type="checkbox" id="quiet-zone" checked><span></span></span>
+          </label>
+          <label class="toggle-line" for="transparent-bg">
+            <span><b>Latar transparan</b><small>Untuk PNG dan SVG. JPG tetap berlatar putih.</small></span>
+            <span class="switch"><input type="checkbox" id="transparent-bg"><span></span></span>
+          </label>
+
+          <button class="generate-btn" type="button" id="generate-btn">Buat QR sekarang <span
+              aria-hidden="true">↗</span></button>
+          <p class="fine-print">Tips: uji pindai sebelum dibagikan. Kontras kuat dan ruang tepi cukup membuat QR lebih
+            mudah dibaca kamera.</p>
+          <p class="qr-validation" id="qr-validation" role="alert" aria-live="polite" hidden></p>
+        </div>
+
+        <aside class="preview-panel" aria-label="Pratinjau QR">
+          <div class="preview-top">
+            <div>
+              <span class="preview-kicker">Pratinjau langsung</span>
+              <span class="live-dot"><i></i> Live</span>
+            </div>
+            <span class="preview-badge" id="preview-badge">SIAP</span>
+          </div>
+
+          <div class="qr-stage" id="qr-stage">
+            <div class="qr-card" id="qr-card">
+              <div id="qr-output" role="img" aria-label="Pratinjau kode QR"></div>
+              <div class="frame-caption" id="frame-caption" hidden></div>
+            </div>
+          </div>
+
+          <div class="preview-meta">
+            <div><small>Ukuran</small><b id="output-size">384 × 384</b></div>
+            <div><small>Format</small><b id="output-format">PNG / SVG / JPG</b></div>
+          </div>
+
+          <div class="download-row">
+            <button class="download-btn primary" type="button" id="download-png">↓ PNG</button>
+            <button class="download-btn" type="button" id="download-svg">↓ SVG</button>
+            <button class="download-btn" type="button" id="download-jpg">↓ JPG</button>
+          </div>
+
+          <div class="preview-actions">
+            <button class="tool-btn" type="button" id="copy-image">Salin gambar</button>
+            <button class="tool-btn" type="button" id="print-qr">Cetak</button>
+          </div>
+
+          <p class="preview-foot">QR milikmu. Aturan milikmu.</p>
+          <div id="qr-raw" hidden aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="short-section" id="shorten">
+      <div class="short-copy">
+        <p class="eyebrow light">Pemendek tautan / 03</p>
+        <h2>Cerita panjang.<br><em>Tautan pendek.</em></h2>
+        <p>Tempel tautan panjang, pilih mau langsung menuju tujuan atau lewat halaman perantara bertema QRIFY, lalu
+          masukkan ke QR.</p>
+        <ul class="short-points">
+          <li>Mode Langsung: redirect cepat via da.gd tanpa halaman putih</li>
+          <li>Mode Perantara QRify: tampil halaman animasi bertema QRIFY + label qrify/</li>
+          <li>Riwayat 5 tautan terakhir &amp; satu klik pakai di QR</li>
+        </ul>
+      </div>
+      <div class="short-box">
+        <div class="short-mode-group" role="group" aria-label="Mode pengalihan tautan">
+          <button type="button" class="short-mode-btn active" id="mode-direct" data-short-mode="direct"
+            aria-pressed="true">
+            <b>Langsung ke tujuan</b>
+            <small>Tanpa halaman perantara (da.gd)</small>
+          </button>
+          <button type="button" class="short-mode-btn" id="mode-interstitial" data-short-mode="interstitial"
+            aria-pressed="false">
+            <b>Perantara QRify</b>
+            <small>Halaman bertema QRIFY (qrify/)</small>
+          </button>
+        </div>
+
+        <label for="long-url">Tautan panjang</label>
+        <div class="short-input-row">
+          <input id="long-url" type="url" placeholder="https://contoh.com/tautan/yang/sangat/panjang" autocomplete="url"
+            spellcheck="false" aria-describedby="short-status">
+          <button type="button" id="shorten-btn">Pendekkan <span aria-hidden="true">↗</span></button>
+        </div>
+        <label for="custom-slug" class="short-sub-label">Nama kustom <span class="optional">opsional</span></label>
+        <div class="short-slug-row">
+          <span class="short-slug-prefix" id="slug-prefix" aria-hidden="true">da.gd/</span>
+          <input id="custom-slug" type="text" placeholder="nama_kamu" minlength="4" maxlength="30" autocomplete="off"
+            spellcheck="false" aria-describedby="slug-hint">
+        </div>
+        <small class="short-hint" id="slug-hint">Mode langsung memakai da.gd (maks 10 karakter: huruf, angka, _ atau -).
+          Pratinjau: <strong id="slug-preview">https://da.gd/acak</strong></small>
+        <p class="short-status" id="short-status" role="status" aria-live="polite">Pilih mode, isi tautan, lalu klik
+          Pendekkan.</p>
+        <div class="short-result" id="short-result" hidden>
+          <input id="short-url" type="text" readonly aria-label="Tautan hasil" spellcheck="false">
+          <button type="button" id="copy-short">Salin</button>
+          <button type="button" id="use-short-in-qr" class="use-short-btn">Pakai di QR</button>
+          <a id="open-short-preview" class="short-open-link" href="#" target="_blank" rel="noopener noreferrer">Buka
+            ↗</a>
+        </div>
+        <div class="link-history">
+          <div class="link-history-head">
+            <h3>5 tautan terakhir</h3><button class="tool-btn" type="button" id="clear-history">Hapus riwayat</button>
+          </div>
+          <ul id="short-history">
+            <li class="history-empty">Belum ada riwayat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" aria-labelledby="features-title">
+      <div class="section-head section-head-center">
+        <div>
+          <p class="eyebrow">Alat kecil / kontrol penuh</p>
+          <h2 id="features-title">Lebih leluasa.<br><em>Tanpa ribet.</em></h2>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card card-lime"><span class="feature-num">01</span>
+          <h3>Atur setiap detail</h3>
+          <p>Warna, gradien, bentuk titik, sudut, bingkai, logo, dan ruang tepi.</p>
+        </article>
+        <article class="feature-card card-lav"><span class="feature-num">02</span>
+          <h3>Cukup di browser</h3>
+          <p>QR dibuat di perangkatmu. Tidak ada akun, unggahan, atau database QR.</p>
+        </article>
+        <article class="feature-card card-coral"><span class="feature-num">03</span>
+          <h3>Bawa ke mana saja</h3>
+          <p>Unduh PNG tajam, SVG yang bisa diskalakan, atau JPG untuk aplikasi yang belum mendukung PNG transparan.</p>
+        </article>
+        <article class="feature-card card-white"><span class="feature-num">04</span>
+          <h3>Sepuluh jenis isi</h3>
+          <p>URL, teks, WhatsApp, Wi-Fi, email, telepon, SMS, vCard, lokasi, dan acara.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tanya jawab / 04</p>
+          <h2>Hal yang sering <em>ditanya.</em></h2>
+        </div>
+        <div class="section-side">
+          <p>Tidak menemukan jawaban? Semua alat di halaman ini gratis dan tidak perlu akun.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah QRify menyimpan data saya?</summary>
+          <p>Tidak. Isi QR dan logo diproses di browser. Hanya tautan yang kamu minta untuk dipendekkan yang dikirim ke
+            layanan pemendek pihak ketiga.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Format apa saja yang bisa diunduh?</summary>
+          <p>PNG untuk media sosial dan dokumen, SVG untuk cetak dan desain, serta JPG untuk aplikasi yang belum
+            mendukung PNG transparan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Kenapa QR saya tidak terbaca?</summary>
+          <p>Biasanya karena kontras terlalu rendah, logo terlalu besar, atau ruang tepi terlalu sempit. Naikkan
+            kontras, kecilkan logo, dan tambah ruang tepi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bisakah QR berisi Wi-Fi?</summary>
+          <p>Bisa. Pilih jenis Wi-Fi, isi nama jaringan, kata sandi, dan jenis keamanan. Tamu bisa terhubung tanpa
+            mengetik kata sandi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah tautan pendek berlaku selamanya?</summary>
+          <p>Untuk mode langsung, tautan pendek dikelola oleh da.gd (atau cadangan clck.ru). Untuk mode perantara QRIFY,
+            data tautan langsung tertanam pada alamat halaman pengalihan QRIFY tanpa database server.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah bisa dipakai tanpa internet?</summary>
+          <p>Pembuatan dan unduhan QR tetap berfungsi karena pustaka QR disimpan lokal. Font Google dan layanan pemendek
+            tautan memerlukan internet.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand light-brand" href="#home" aria-label="QRIFY">
+        <span class="brand-mark">Q<span class="brand-dot"></span></span>
+        <span class="brand-word">QRIFY<sup>®</sup></span>
+      </a>
+      <p>Buat QR. Buat milikmu.</p>
+      <a class="footer-cta" href="#studio">Mulai buat <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="year">2026</span> QRIFY — alat kreatif gratis.</small>
+      <nav aria-label="Navigasi footer"><a href="#gallery">Gaya</a><a href="#studio">Studio</a><a
+          href="#shorten">Pendekkan</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="noscript">Aktifkan JavaScript untuk membuat QR, melihat pratinjau, dan memendekkan tautan.</p>
+  </noscript>
+  <style>
+    /* Last-resort layout guards: keep framed QR and file inputs inside the panel. */
+    #qr-output svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    #logo-file {
+      max-width: 100%;
+    }
+  </style>
+</body>
+
+</html>

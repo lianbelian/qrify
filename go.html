@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6f0">
+  <title>QRIFY — Mengalihkan Tautan</title>
+  <meta name="description" content="Halaman pengalihan aman QRIFY sebelum menuju tautan tujuan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="qrify-v2.css">
+  <link rel="stylesheet" href="reduced-motion.css">
+  <style>
+    body.go-body{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:
+        radial-gradient(circle at 1px 1px,rgba(21,21,31,.10) 1px,transparent 0) 0 0/20px 20px,
+        var(--cream);
+    }
+    .go-main{
+      flex:1;
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      padding:44px 5.5% 64px;
+    }
+    .go-blob{
+      position:absolute;
+      z-index:-1;
+      border-radius:50%;
+      pointer-events:none;
+    }
+    .go-blob-lav{
+      width:44vw;height:44vw;max-width:560px;max-height:560px;
+      left:-10%;top:-14%;
+      background:var(--lav);opacity:.62;
+    }
+    .go-blob-lime{
+      width:34vw;height:34vw;max-width:440px;max-height:440px;
+      right:-8%;bottom:-12%;
+      background:var(--lime);opacity:.72;
+      border:2px solid var(--ink);
+    }
+    .go-wrap{
+      position:relative;
+      width:100%;
+      max-width:640px;
+    }
+    .go-star{
+      position:absolute;
+      right:-22px;top:-24px;
+      z-index:3;
+      pointer-events:none;
+    }
+    .go-sticker{
+      position:absolute;
+      left:-44px;bottom:-44px;
+      z-index:3;
+      width:88px;height:88px;border-radius:50%;
+      display:grid;place-items:center;text-align:center;
+      background:var(--coral);color:var(--ink);
+      border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+      font-family:var(--font-display);font-size:12px;font-weight:700;line-height:1.05;
+      letter-spacing:.06em;transform:rotate(-10deg);
+      pointer-events:none;
+    }
+    .go-card{
+      position:relative;
+      background:var(--white);
+      border:2px solid var(--ink);
+      border-radius:24px;
+      box-shadow:10px 10px 0 var(--ink);
+      padding:32px 30px 28px;
+    }
+    .go-top-row{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+    .go-alias-pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--lav-soft);color:var(--ink);
+      border:2px solid var(--ink);border-radius:999px;
+      padding:6px 13px;font-size:11px;font-weight:700;letter-spacing:.04em;
+      box-shadow:2px 2px 0 var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .go-alias-dot{
+      width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink);flex:0 0 8px;
+    }
+    .go-timer-badge{
+      display:inline-flex;align-items:center;gap:7px;
+      background:var(--ink);color:var(--lime);
+      border-radius:999px;padding:6px 12px;
+      font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    }
+    .go-title{
+      font-family:var(--font-display);
+      font-size:clamp(34px,5.2vw,52px);
+      line-height:.96;
+      letter-spacing:-.06em;
+      margin:0 0 14px;
+      font-weight:700;
+    }
+    .go-title em{
+      font-family:var(--font-serif);font-style:italic;font-weight:400;
+      letter-spacing:-.02em;color:var(--coral);position:relative;display:inline-block;
+    }
+    .go-title em::after{
+      content:"";position:absolute;left:0;right:0;bottom:.05em;height:.14em;
+      background:var(--lime);z-index:-1;transform:rotate(-1deg);
+    }
+    .go-sub{
+      font-size:12.5px;line-height:1.65;color:var(--muted);margin-bottom:22px;max-width:520px;
+    }
+    .go-dest-box{
+      background:var(--cream);
+      border:2px solid var(--ink);
+      border-radius:16px;
+      padding:16px;
+      margin-bottom:18px;
+    }
+    .go-dest-head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+    .go-dest-label{
+      font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;
+    }
+    .go-host-chip{
+      background:var(--lime);color:var(--ink);
+      border:1.5px solid var(--ink);border-radius:6px;
+      padding:2px 8px;font-family:var(--font-display);font-size:10.5px;font-weight:700;
+    }
+    .go-dest-url{
+      display:block;
+      font-family:var(--font-mono);
+      font-size:11.5px;line-height:1.55;
+      color:var(--ink);
+      word-break:break-all;
+      background:var(--white);
+      border:1.5px dashed rgba(21,21,31,.35);
+      border-radius:9px;
+      padding:10px 12px;
+    }
+    .go-progress-wrap{
+      margin-bottom:22px;
+    }
+    .go-progress-track{
+      height:12px;
+      background:var(--cream-2);
+      border:2px solid var(--ink);
+      border-radius:999px;
+      overflow:hidden;
+      padding:1px;
+    }
+    .go-progress-fill{
+      height:100%;
+      width:0%;
+      background:var(--lime);
+      border-radius:999px;
+      transition:width .18s linear;
+    }
+    .go-progress-meta{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:10px;color:var(--muted);margin-top:8px;
+    }
+    .go-actions{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .go-actions .pill-button{
+      flex:1 1 220px;
+    }
+    .go-actions .tool-btn{
+      padding:15px 18px;font-size:11px;border-radius:12px;
+    }
+    .go-foot-note{
+      margin-top:18px;padding-top:14px;border-top:1px solid rgba(21,21,31,.14);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      font-size:10px;color:var(--muted);
+    }
+    .go-foot-note a{
+      font-family:var(--font-display);font-weight:700;color:var(--ink);
+      border-bottom:2px solid var(--coral);
+    }
+
+    @media (prefers-reduced-motion: no-preference){
+      .go-card{animation:goCardIn .36s cubic-bezier(.22,1,.36,1) both}
+      .go-blob-lav{animation:goBlobFloat 8s ease-in-out infinite alternate}
+      .go-blob-lime{animation:goBlobFloatAlt 7s ease-in-out infinite alternate}
+      .go-star{animation:heroSpin 16s linear infinite}
+      .go-sticker{animation:heroWobble 3.8s ease-in-out infinite alternate}
+      .go-alias-dot{animation:live 2s ease-out infinite}
+    }
+    @keyframes goCardIn{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes goBlobFloat{
+      from{transform:translate(0,0) scale(1)}
+      to{transform:translate(18px,14px) scale(1.04)}
+    }
+    @keyframes goBlobFloatAlt{
+      from{transform:translate(0,0) scale(1)}
+      to{transform:translate(-14px,-16px) scale(1.03)}
+    }
+    @media (max-width:640px){
+      .go-card{padding:22px 18px;box-shadow:6px 6px 0 var(--ink);border-radius:20px}
+      .go-star{right:-8px;top:-20px;width:40px;height:40px}
+      .go-sticker{display:none}
+    }
+  </style>
+</head>
+<body class="go-body">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="QRIFY, kembali ke beranda">
+      <span class="brand-mark">Q<span class="brand-dot"></span></span>
+      <span class="brand-word">QRIFY<sup>®</sup></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="top-cta" href="index.html#studio">Buat QR <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="go-main">
+    <div class="go-blob go-blob-lav" aria-hidden="true"></div>
+    <div class="go-blob go-blob-lime" aria-hidden="true"></div>
+
+    <div class="go-wrap">
+      <svg class="go-star" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M26 2l5.6 16.4L48 24l-16.4 5.6L26 46l-5.6-16.4L4 24l16.4-5.6L26 2Z" fill="#15151F" stroke="#15151F" stroke-width="2"/></svg>
+      <span class="go-sticker" aria-hidden="true">QRIFY<br>LINK</span>
+
+      <section class="go-card" aria-labelledby="go-title">
+        <div class="go-top-row">
+          <span class="go-alias-pill"><span class="go-alias-dot" aria-hidden="true"></span><span id="go-alias">qrify/tautan</span></span>
+          <span class="go-timer-badge" id="go-badge" aria-live="polite">MENGALIHKAN · 3D</span>
+        </div>
+
+        <h1 class="go-title" id="go-title">Menuju tujuanmu <em>sebentar lagi.</em></h1>
+        <p class="go-sub" id="go-sub">Kamu membuka tautan lewat halaman perantara QRIFY. Pastikan alamat tujuan di bawah sesuai sebelum melanjutkan.</p>
+
+        <div class="go-dest-box" id="go-dest-box">
+          <div class="go-dest-head">
+            <span class="go-dest-label">Alamat tujuan</span>
+            <span class="go-host-chip" id="go-host">—</span>
+          </div>
+          <code class="go-dest-url" id="go-url">Memeriksa tautan...</code>
+        </div>
+
+        <div class="go-progress-wrap" id="go-progress-wrap">
+          <div class="go-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="go-progressbar">
+            <div class="go-progress-fill" id="go-progress-fill"></div>
+          </div>
+          <div class="go-progress-meta">
+            <span id="go-status">Menyiapkan pengalihan otomatis...</span>
+            <strong id="go-countdown">3 detik</strong>
+          </div>
+        </div>
+
+        <div class="go-actions">
+          <a class="pill-button" id="go-now" href="index.html">Lanjutkan sekarang <span aria-hidden="true">↗</span></a>
+          <button class="tool-btn" type="button" id="go-toggle">Jeda hitung mundur</button>
+          <button class="tool-btn" type="button" id="go-copy">Salin tujuan</button>
+        </div>
+
+        <div class="go-foot-note">
+          <span>QRIFY tidak menyimpan data tautanmu di server.</span>
+          <a href="index.html#shorten">Buat tautan lain ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+
+      function toast(msg) {
+        const t = $("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._h);
+        t._h = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function readParams() {
+        const search = new URLSearchParams(window.location.search);
+        let to = search.get("to") || "";
+        let name = search.get("n") || "";
+
+        if (!to && window.location.hash) {
+          const rawHash = window.location.hash.slice(1);
+          if (rawHash.includes("to=")) {
+            const hp = new URLSearchParams(rawHash);
+            to = hp.get("to") || "";
+            name = name || hp.get("n") || "";
+          } else if (rawHash.startsWith("qrify/")) {
+            const slug = rawHash.slice(6);
+            name = slug;
+            try {
+              const list = JSON.parse(localStorage.getItem("qrify-links") || "[]");
+              const found = list.find((item) => item && (item.slug === slug || item.display === "qrify/" + slug));
+              if (found && found.original) to = found.original;
+            } catch (_) {}
+          }
+        }
+        return { to: to.trim(), name: name.trim() };
+      }
+
+      function safeHttpUrl(raw) {
+        try {
+          const u = new URL(raw);
+          if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+          return u;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      const { to, name } = readParams();
+      const parsed = safeHttpUrl(to);
+      const cleanName = name.replace(/^qrify\//i, "").replace(/[^A-Za-z0-9_-]/g, "");
+      if ($("go-alias")) {
+        $("go-alias").textContent = cleanName ? "qrify/" + cleanName : "qrify/tautan";
+      }
+
+      if (!parsed) {
+        $("go-title").innerHTML = "Tautan tidak <em>ditemukan.</em>";
+        $("go-sub").textContent = "Alamat tujuan tidak valid atau belum lengkap. Kembali ke QRIFY untuk membuat tautan baru.";
+        $("go-host").textContent = "TIDAK VALID";
+        $("go-url").textContent = to || "(kosong)";
+        $("go-badge").textContent = "TIDAK VALID";
+        $("go-progress-wrap").hidden = true;
+        $("go-toggle").hidden = true;
+        $("go-copy").hidden = true;
+        $("go-now").textContent = "Kembali ke QRIFY ↗";
+        $("go-now").href = "index.html#shorten";
+        return;
+      }
+
+      const target = parsed.href;
+      $("go-host").textContent = parsed.hostname;
+      $("go-url").textContent = target;
+      $("go-now").href = target;
+
+      $("go-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(target);
+          toast("Tautan tujuan disalin.");
+        } catch (_) {
+          toast("Gagal menyalin otomatis.");
+        }
+      });
+
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const totalMs = 3000;
+      let elapsed = 0;
+      let paused = false;
+      let lastTick = performance.now();
+      let redirected = false;
+
+      function goNow() {
+        if (redirected) return;
+        redirected = true;
+        $("go-badge").textContent = "MENGALIHKAN...";
+        $("go-status").textContent = "Membuka halaman tujuan...";
+        $("go-countdown").textContent = "Sekarang";
+        $("go-progress-fill").style.width = "100%";
+        window.location.replace(target);
+      }
+
+      $("go-toggle").addEventListener("click", () => {
+        paused = !paused;
+        $("go-toggle").textContent = paused ? "Lanjutkan hitung" : "Jeda hitung mundur";
+        if (paused) {
+          $("go-badge").textContent = "DIJEDA";
+          $("go-status").textContent = "Pengalihan otomatis dijeda. Klik Lanjutkan sekarang jika siap.";
+        } else {
+          lastTick = performance.now();
+          $("go-status").textContent = "Menyiapkan pengalihan otomatis...";
+        }
+      });
+
+      function tick(now) {
+        if (redirected) return;
+        if (!paused) {
+          elapsed += Math.min(200, now - lastTick);
+          const pct = Math.min(100, (elapsed / totalMs) * 100);
+          const remSec = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+          $("go-progress-fill").style.width = (reduce ? 100 : pct).toFixed(1) + "%";
+          $("go-progressbar").setAttribute("aria-valuenow", String(Math.round(pct)));
+          $("go-badge").textContent = "MENGALIHKAN · " + remSec + "D";
+          $("go-countdown").textContent = remSec + " detik";
+          if (elapsed >= totalMs) {
+            goNow();
+            return;
+          }
+        }
+        lastTick = now;
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
